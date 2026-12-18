@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Джемпер «ОЛИВКА» — Помощник по вязанию</title>
+  <meta name="theme-color" content="#3b5933">
+  <style>
+    /* ==================== БАЗОВЫЕ СБРОСЫ И ПЕРЕМЕННЫЕ ==================== */
+    :root {
+      --bg: #f4f6f0;
+      --surface: #ffffff;
+      --soft: #edf2e6;
+      --soft-strong: #e1e9d7;
+      --border: #e1e6d8;
+      --border-strong: #cbd6bc;
+      --accent: #3b5933;
+      --accent-dark: #2a4024;
+      --accent-light: #4e7544;
+      --ink: #1b241b;
+      --ink-muted: #4b5a4b;
+      --warn-bg: #fef3c7;
+      --warn-border: #d97706;
+      --warn-ink: #92400e;
+      --radius-card: 18px;
+      --radius-btn: 14px;
+      --shadow-card: 0 2px 10px rgba(34, 52, 34, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: clamp(17px, 4.3vw, 19px);
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 100vh;
+    }
+
+    /* ==================== ОСНОВНОЙ КОНТЕЙНЕР ==================== */
+    .app-container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px max(16px, env(safe-area-inset-right)) 156px max(16px, env(safe-area-inset-left));
+    }
+
+    /* ==================== ШАПКА И НАВИГАЦИЯ ==================== */
+    .app-header {
+      background: var(--accent);
+      color: #ffffff;
+      border-radius: var(--radius-card);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(59, 89, 51, 0.22);
+    }
+
+    .app-title {
+      font-size: clamp(24px, 6vw, 32px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .app-subtitle {
+      font-size: 0.92em;
+      color: #e4ecda;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .nav-tab-btn {
+      min-height: 52px;
+      padding: 10px 6px;
+      border-radius: var(--radius-btn);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: clamp(14px, 3.6vw, 17px);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.1s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .nav-tab-btn:active {
+      transform: scale(0.97);
+    }
+
+    .nav-tab-btn.active {
+      background: #ffffff;
+      color: var(--accent);
+      border-color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    /* ==================== КАРТОЧКИ И СЕТКИ ==================== */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-size: 1.25em;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .card-subtitle {
+      font-size: 0.95em;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==================== КНОПКИ И ПОЛЯ ВВОДА ==================== */
+    .btn {
+      min-height: 52px;
+      font-size: 18px;
+      font-weight: 700;
+      border-radius: var(--radius-btn);
+      padding: 12px 16px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: background 0.16s ease, transform 0.1s ease;
+      font-family: inherit;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-soft {
+      background: var(--soft);
+      color: var(--accent);
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .field-group {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-btn);
+      padding: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.95em;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .input-control {
+      width: 100%;
+      min-height: 52px;
+      font-size: 18px;
+      font-weight: 800;
+      border-radius: var(--radius-btn);
+      padding: 12px 14px;
+      border: 2px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink);
+      text-align: center;
+      font-family: inherit;
+    }
+
+    .input-control:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .input-unit {
+      font-weight: 700;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .field-hint {
+      font-size: 0.85em;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 6px;
+      text-align: right;
+    }
+
+    /* ==================== ВИДЕО-КНОПКИ ==================== */
+    .video-btn {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-btn);
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      box-shadow: 0 3px 8px rgba(59, 89, 51, 0.18);
+      transition: background 0.16s ease, transform 0.1s ease;
+    }
+
+    .video-btn:hover {
+      background: var(--accent-dark);
+    }
+
+    .video-btn:active {
+      transform: scale(0.98);
+    }
+
+    .video-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .video-meta {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      min-width: 0;
+    }
+
+    .video-part {
+      font-size: 0.78em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #dce7ce;
+    }
+
+    .video-title {
+      font-size: 1em;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    /* ==================== СПРАВОЧНЫЕ ПЛАШКИ ==================== */
+    .spec-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .spec-item {
+      background: var(--soft);
+      border-radius: var(--radius-btn);
+      padding: 14px 16px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .spec-label {
+      font-size: 0.85em;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 2px;
+    }
+
+    .spec-value {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* ==================== ПЛИТКИ РЕЗУЛЬТАТОВ КАЛЬКУЛЯТОРА ==================== */
+    .stat-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .stat-box {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-btn);
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-box-accent {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.8em;
+      font-weight: 700;
+      opacity: 0.85;
+      line-height: 1.2;
+    }
+
+    .stat-val {
+      font-size: 1.4em;
+      font-weight: 800;
+      margin-top: 4px;
+      line-height: 1.1;
+    }
+
+    .rib-summary {
+      background: var(--soft);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-btn);
+      padding: 14px 16px;
+      margin-top: 14px;
+      font-weight: 600;
+    }
+
+    /* ==================== ПЕРЕКЛЮЧАТЕЛЬ СХЕМ ==================== */
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--soft);
+      padding: 6px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .seg-btn {
+      min-height: 48px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 8px 10px;
+      transition: all 0.16s ease;
+      font-family: inherit;
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(59, 89, 51, 0.2);
+    }
+
+    /* ==================== SVG-КОНТЕЙНЕРЫ ==================== */
+    .svg-wrap {
+      width: 100%;
+      background: #fafbf8;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-btn);
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    .svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ==================== СЕТКА УЗОРА «ВЕТОЧКИ» 7×4 ==================== */
+    .pattern-board {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pattern-row {
+      display: grid;
+      grid-template-columns: 44px repeat(7, 1fr);
+      gap: 6px;
+      align-items: center;
+      padding: 6px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      background: var(--soft);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pattern-row.active-row {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.22);
+    }
+
+    .pattern-row-num {
+      font-weight: 800;
+      font-size: 0.9em;
+      color: var(--accent);
+      text-align: center;
+    }
+
+    .pattern-row.active-row .pattern-row-num {
+      color: var(--warn-ink);
+    }
+
+    .pattern-cell {
+      aspect-ratio: 1 / 1;
+      min-height: 36px;
+      background: #ffffff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: clamp(15px, 4vw, 20px);
+      color: var(--ink);
+    }
+
+    .pattern-row.active-row .pattern-cell {
+      border-color: var(--warn-border);
+    }
+
+    .pattern-col-nums {
+      display: grid;
+      grid-template-columns: 44px repeat(7, 1fr);
+      gap: 6px;
+      padding: 0 6px;
+      text-align: center;
+      font-size: 0.8em;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .legend-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--soft);
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    .legend-sym {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 2px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    /* ==================== ТАЙМЛАЙН РУКАВА ==================== */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-btn);
+      background: var(--soft);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .timeline-item.active-step {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.2);
+    }
+
+    .timeline-row-badge {
+      min-width: 72px;
+      text-align: center;
+      padding: 8px 6px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9em;
+      flex-shrink: 0;
+    }
+
+    .timeline-item.active-step .timeline-row-badge {
+      background: var(--warn-border);
+    }
+
+    .timeline-text {
+      font-weight: 700;
+      font-size: 0.95em;
+      line-height: 1.3;
+    }
+
+    /* ==================== ФОТО-СЛОТЫ ==================== */
+    .photo-slot {
+      background: var(--soft);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-btn);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .photo-preview {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+      border: 1px solid var(--border);
+    }
+
+    /* ==================== ЧЕК-ЛИСТ ЭТАПОВ ==================== */
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--soft-strong);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .checklist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-btn);
+      background: var(--surface);
+      border: 2px solid var(--border);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .check-item.done {
+      background: var(--soft);
+      border-color: var(--accent);
+    }
+
+    .check-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 2.5px solid var(--border-strong);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .check-item.done .check-box {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .check-title {
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.25;
+    }
+
+    .check-item.done .check-title {
+      text-decoration: line-through;
+      opacity: 0.72;
+    }
+
+    .check-desc {
+      font-size: 0.92em;
+      color: var(--ink-muted);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    /* ==================== ФИКСИРОВАННАЯ НИЖНЯЯ ПАНЕЛЬ СЧЁТЧИКА ==================== */
+    .counter-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-top: 2px solid #cbd6bc;
+      padding: 10px max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      box-shadow: 0 -4px 18px rgba(34, 52, 34, 0.09);
+    }
+
+    .counter-dock-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .counter-modes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .mode-btn {
+      min-height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--soft);
+      color: var(--ink-muted);
+      font-size: clamp(13px, 3.4vw, 15px);
+      font-weight: 800;
+      cursor: pointer;
+      padding: 4px 6px;
+      font-family: inherit;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .counter-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .counter-step-btn {
+      min-height: 52px;
+      min-width: 74px;
+      font-size: 22px;
+      font-weight: 800;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.1s ease;
+    }
+
+    .counter-step-btn:active {
+      transform: scale(0.95);
+    }
+
+    .counter-minus {
+      background: var(--soft-strong);
+      color: var(--ink);
+    }
+
+    .counter-plus {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .counter-display {
+      flex: 1;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .counter-number {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .counter-hint {
+      font-size: clamp(12px, 3.2vw, 14px);
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .counter-hint.warn {
+      color: var(--warn-ink);
+    }
+
+    /* Уведомление */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      background: var(--ink);
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      display: none;
+      max-width: calc(100% - 32px);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- ==================== 1. ШАПКА И НАВИГАЦИЯ ==================== -->
+    <header class="app-header">
+      <h1 class="app-title">Джемпер «ОЛИВКА»</h1>
+      <p class="app-subtitle">Реглан сверху с ростком • Помощник по вязанию</p>
+      <nav class="nav-tabs" aria-label="Разделы">
+        <button type="button" class="nav-tab-btn active" data-tab="overview">Обзор</button>
+        <button type="button" class="nav-tab-btn" data-tab="calc">Расчёт</button>
+        <button type="button" class="nav-tab-btn" data-tab="charts">Схемы</button>
+        <button type="button" class="nav-tab-btn" data-tab="steps">Этапы</button>
+      </nav>
+    </header>
+
+    <!-- ==================== ВКЛАДКА 1: ОБЗОР ==================== -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="card">
+        <h2 class="card-title">Видео мастер-класс (4 части)</h2>
+        <p class="card-subtitle">Нажмите на кнопку — ролик откроется в приложении YouTube или в браузере.</p>
+        <div class="grid-2">
+          <a href="https://youtu.be/M7CbcbHUliE" target="_blank" rel="noopener noreferrer" class="video-btn">
+            <span class="video-icon">▶</span>
+            <span class="video-meta">
+              <span class="video-part">Часть 1</span>
+              <span class="video-title">Расчёт петель, схема</span>
+            </span>
+          </a>
+          <a href="https://youtu.be/4YcdloYVAMU" target="_blank" rel="noopener noreferrer" class="video-btn">
+            <span class="video-icon">▶</span>
+            <span class="video-meta">
+              <span class="video-part">Часть 2</span>
+              <span class="video-title">Порядное вывязывание ростка</span>
+            </span>
+          </a>
+          <a href="https://youtu.be/-PNTPA8688w" target="_blank" rel="noopener noreferrer" class="video-btn">
+            <span class="video-icon">▶</span>
+            <span class="video-meta">
+              <span class="video-part">Часть 3</span>
+              <span class="video-title">Узор «Веточки», отделение рукавов</span>
+            </span>
+          </a>
+          <a href="https://youtu.be/3F7ixsV7vrw" target="_blank" rel="noopener noreferrer" class="video-btn">
+            <span class="video-icon">▶</span>
+            <span class="video-meta">
+              <span class="video-part">Часть 4</span>
+              <span class="video-title">Горловина и рукава</span>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Справочные данные «Оливки»</h2>
+        <div class="spec-list">
+          <div class="spec-item">
+            <div class="spec-label">Пряжа</div>
+            <div class="spec-value">
+              2 нити 100% кашемира (100 г / 1300 м, расход 200 г) + 1 нить Silk Mohair Lana Gatto (25 г / 212 м, расход 130 г). Итого ~375 м / 100 г.
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="spec-item">
+              <div class="spec-label">Вес и размер</div>
+              <div class="spec-value">Вес 320 г • Размер 42–46</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">Спицы</div>
+              <div class="spec-value">4 мм (тело), 3,5 мм (горловина и резинки), 3,25 мм (низ)</div>
+            </div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">Плотность по умолчанию</div>
+            <div class="spec-value">25 п. = 11 см (~2.27 п/см) • 16 р. = 5 см (3.2 р/см)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ВКЛАДКА 2: РАСЧЁТ ==================== -->
+    <section id="tab-calc" class="tab-panel">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
+          <h2 class="card-title" style="margin-bottom:0;">Калькулятор реглана</h2>
+          <button type="button" id="btn-reset-preset" class="btn btn-soft" style="font-size:16px;">Сбросить к «Оливке»</button>
+        </div>
+        <p class="card-subtitle">Меняйте любые параметры — числа пересчитаются сразу и обновятся на SVG-схеме ростка.</p>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label">Петель в образце и ширина (см)</label>
+            <div class="input-row">
+              <input id="inp-g-sts" type="number" step="0.5" min="1" class="input-control" value="25" aria-label="Петель в образце">
+              <span class="input-unit">п. =</span>
+              <input id="inp-g-sts-cm" type="number" step="0.5" min="1" class="input-control" value="11" aria-label="Ширина образца см">
+              <span class="input-unit">см</span>
+            </div>
+            <div id="out-sts-cm" class="field-hint">~2.27 п/см</div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Рядов в образце и высота (см)</label>
+            <div class="input-row">
+              <input id="inp-g-rows" type="number" step="0.5" min="1" class="input-control" value="16" aria-label="Рядов в образце">
+              <span class="input-unit">р. =</span>
+              <input id="inp-g-rows-cm" type="number" step="0.5" min="1" class="input-control" value="5" aria-label="Высота образца см">
+              <span class="input-unit">см</span>
+            </div>
+            <div id="out-rows-cm" class="field-hint">3.20 р/см</div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="inp-neck">Обхват горловины (см)</label>
+            <input id="inp-neck" type="number" step="0.5" min="25" max="90" class="input-control" value="58">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="inp-raglan">Петель на 1 регланную линию</label>
+            <input id="inp-raglan" type="number" step="1" min="1" max="6" class="input-control" value="2">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="inp-underarm">Петель на подрез (с каждой стороны)</label>
+            <input id="inp-underarm" type="number" step="1" min="2" max="20" class="input-control" value="6">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Результаты расчёта</h3>
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="stat-box stat-box-accent">
+            <div class="stat-label">Набрать на горловину</div>
+            <div id="res-caston" class="stat-val">131 + 1 п.</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Регланные линии (4 шт.)</div>
+            <div id="res-raglan-sum" class="stat-val">8 п.</div>
+          </div>
+        </div>
+
+        <div style="font-weight:800; margin-top:12px;">До ростка (распределение)</div>
+        <div class="stat-grid-3">
+          <div class="stat-box">
+            <div class="stat-label">Спинка (чёт.)</div>
+            <div id="res-init-back" class="stat-val">42</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Перед (нечёт.)</div>
+            <div id="res-init-front" class="stat-val">51</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Рукава (нечёт.)</div>
+            <div id="res-init-sleeve" class="stat-val">15</div>
+          </div>
+        </div>
+
+        <div style="font-weight:800; margin-top:16px;">После ростка</div>
+        <div class="stat-grid-3">
+          <div class="stat-box">
+            <div class="stat-label">Спинка</div>
+            <div id="res-post-back" class="stat-val">62</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Перед</div>
+            <div id="res-post-front" class="stat-val">63</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Рукава</div>
+            <div id="res-post-sleeve" class="stat-val">31</div>
+          </div>
+        </div>
+
+        <div style="font-weight:800; margin-top:16px;">Отделение рукавов и тело</div>
+        <div class="stat-box" style="margin-top:8px;">
+          <div class="stat-label">Сумма петель тела с подрезами</div>
+          <div id="res-body-total" class="stat-val">241 п.</div>
+        </div>
+
+        <div id="res-rib-box" class="rib-summary">
+          <!-- Заполняется JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ВКЛАДКА 3: СХЕМЫ ==================== -->
+    <section id="tab-charts" class="tab-panel">
+      <div class="segmented" role="tablist">
+        <button type="button" id="seg-interactive" class="seg-btn active">Интерактивные схемы</button>
+        <button type="button" id="seg-photos" class="seg-btn">Свои фото</button>
+      </div>
+
+      <!-- РЕЖИМ: ИНТЕРАКТИВНЫЕ СХЕМЫ -->
+      <div id="charts-interactive">
+        <!-- (а) SVG-схема горловины и ростка -->
+        <div class="card">
+          <h2 class="card-title">1. Схема горловины и ростка</h2>
+          <p class="card-subtitle">Числа автоматически подтягиваются из калькулятора.</p>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 420 290" role="img" aria-label="Схема горловины и ростка">
+              <rect x="2" y="2" width="416" height="286" rx="18" fill="#ffffff" stroke="#e1e6d8" stroke-width="2"/>
+              <!-- Регланные линии -->
+              <line x1="126" y1="98" x2="54" y2="52" stroke="#d97706" stroke-width="4.5" stroke-linecap="round"/>
+              <line x1="294" y1="98" x2="366" y2="52" stroke="#d97706" stroke-width="4.5" stroke-linecap="round"/>
+              <line x1="126" y1="192" x2="54" y2="238" stroke="#d97706" stroke-width="4.5" stroke-linecap="round"/>
+              <line x1="294" y1="192" x2="366" y2="238" stroke="#d97706" stroke-width="4.5" stroke-linecap="round"/>
+              <!-- Овал горловины -->
+              <ellipse cx="210" cy="145" rx="112" ry="74" fill="#edf2e6" stroke="#3b5933" stroke-width="4.5"/>
+              <!-- Центр -->
+              <text x="210" y="138" text-anchor="middle" fill="#4b5a4b" font-size="16" font-weight="700">Начало</text>
+              <text id="svg-neck-caston" x="210" y="168" text-anchor="middle" fill="#3b5933" font-size="28" font-weight="800">131 п.</text>
+              <!-- Спинка -->
+              <text x="210" y="30" text-anchor="middle" fill="#1b241b" font-size="17" font-weight="800">Спинка</text>
+              <text id="svg-neck-back" x="210" y="54" text-anchor="middle" fill="#3b5933" font-size="20" font-weight="800">42→62 п.</text>
+              <!-- Перед -->
+              <text x="210" y="248" text-anchor="middle" fill="#1b241b" font-size="17" font-weight="800">Перед</text>
+              <text id="svg-neck-front" x="210" y="272" text-anchor="middle" fill="#3b5933" font-size="20" font-weight="800">51→63 п.</text>
+              <!-- Рукав Л -->
+              <text x="48" y="138" text-anchor="middle" fill="#1b241b" font-size="15" font-weight="800">Рукав Л</text>
+              <text id="svg-neck-sl-l" x="48" y="161" text-anchor="middle" fill="#3b5933" font-size="17" font-weight="800">15→31 п.</text>
+              <!-- Рукав П -->
+              <text x="372" y="138" text-anchor="middle" fill="#1b241b" font-size="15" font-weight="800">Рукав П</text>
+              <text id="svg-neck-sl-r" x="372" y="161" text-anchor="middle" fill="#3b5933" font-size="17" font-weight="800">15→31 п.</text>
+              <!-- Подписи реглана -->
+              <text id="svg-rag-tl" x="80" y="88" text-anchor="middle" fill="#92400e" font-size="14" font-weight="800">2 п.</text>
+              <text id="svg-rag-tr" x="340" y="88" text-anchor="middle" fill="#92400e" font-size="14" font-weight="800">2 п.</text>
+              <text id="svg-rag-bl" x="80" y="216" text-anchor="middle" fill="#92400e" font-size="14" font-weight="800">2 п.</text>
+              <text id="svg-rag-br" x="340" y="216" text-anchor="middle" fill="#92400e" font-size="14" font-weight="800">2 п.</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- (б) Интерактивная сетка узора «Веточки» (7×4) + расшифровка -->
+        <div class="card">
+          <h2 class="card-title">2. Узор «Веточки» (7 п. × 4 р.)</h2>
+          <p class="card-subtitle">Читаем справа налево (от 1 к 7). Подсвечивается активный ряд из счётчика режима «Узор».</p>
+          <div class="grid-2">
+            <div>
+              <div id="pattern-board" class="pattern-board">
+                <!-- Генерируется JS -->
+              </div>
+              <div class="pattern-col-nums" style="margin-top:6px;">
+                <div></div><div>7</div><div>6</div><div>5</div><div>4</div><div>3</div><div>2</div><div>1</div>
+              </div>
+            </div>
+            <div class="legend-list">
+              <div class="legend-item">
+                <span class="legend-sym">○</span>
+                <span><strong>накид</strong></span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-sym">|</span>
+                <span><strong>лицевая</strong></span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-sym">↓</span>
+                <span><strong>протяжка</strong> (1 снять, 1 лиц., протянуть)</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-sym" style="font-size:17px;">▼2</span>
+                <span><strong>2 вместе лицевой</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- (в) SVG-схема убавок на теле + таймлайн убавок на рукаве -->
+        <div class="card">
+          <h2 class="card-title">3. Убавки на теле и рукаве</h2>
+          <div class="grid-2">
+            <div>
+              <p class="card-subtitle" style="margin-bottom:8px;"><strong>Убавки на теле:</strong> 241 → 236 п. (5 убавок через каждые 46 п.)</p>
+              <div class="svg-wrap">
+                <svg viewBox="0 0 300 300" role="img" aria-label="Схема убавок на теле">
+                  <rect x="2" y="2" width="296" height="296" rx="18" fill="#ffffff" stroke="#e1e6d8" stroke-width="2"/>
+                  <circle cx="150" cy="150" r="102" fill="#edf2e6" stroke="#3b5933" stroke-width="4.5"/>
+                  <!-- 5 точек убавок по кругу -->
+                  <circle cx="150" cy="48" r="11" fill="#d97706" stroke="#ffffff" stroke-width="2.5"/>
+                  <circle cx="247" cy="118" r="11" fill="#d97706" stroke="#ffffff" stroke-width="2.5"/>
+                  <circle cx="210" cy="233" r="11" fill="#d97706" stroke="#ffffff" stroke-width="2.5"/>
+                  <circle cx="90" cy="233" r="11" fill="#d97706" stroke="#ffffff" stroke-width="2.5"/>
+                  <circle cx="53" cy="118" r="11" fill="#d97706" stroke="#ffffff" stroke-width="2.5"/>
+                  <!-- Текст в центре -->
+                  <text id="svg-body-dec-title" x="150" y="138" text-anchor="middle" fill="#3b5933" font-size="22" font-weight="800">241 → 236 п.</text>
+                  <text id="svg-body-dec-sub" x="150" y="166" text-anchor="middle" fill="#1b241b" font-size="16" font-weight="700">через 46 п.</text>
+                  <text x="150" y="190" text-anchor="middle" fill="#92400e" font-size="14" font-weight="700">5 точек убавок</text>
+                </svg>
+              </div>
+            </div>
+
+            <div>
+              <p class="card-subtitle" style="margin-bottom:8px;"><strong>Таймлайн рукава:</strong> нажмите строку, чтобы перейти на нужный ряд.</p>
+              <div id="sleeve-timeline" class="timeline-list">
+                <!-- Генерируется JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- РЕЖИМ: СВОИ ФОТО -->
+      <div id="charts-photos" style="display:none;">
+        <div class="card">
+          <h2 class="card-title">Свои фото оригинальных схем</h2>
+          <p class="card-subtitle">Здесь можно загрузить 3 оригинальных фото из галереи (росток, узор, убавки), чтобы сверяться с оригиналом. Фото сохраняются в памяти браузера, если хватает места.</p>
+          <div id="photo-slots" class="timeline-list">
+            <!-- Генерируется JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ВКЛАДКА 4: ЭТАПЫ ==================== -->
+    <section id="tab-steps" class="tab-panel">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <h2 class="card-title" style="margin-bottom:0;">Прогресс работы</h2>
+          <strong id="progress-label" style="color:var(--accent); font-size:1.1em;">0% (0/10)</strong>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <p class="card-subtitle" style="margin-bottom:0;">Отмечайте выполненные шаги. Прогресс сохраняется автоматически.</p>
+      </div>
+
+      <div id="checklist-container" class="checklist-list">
+        <!-- Генерируется JS -->
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== ФИКСИРОВАННАЯ НИЖНЯЯ ПАНЕЛЬ СЧЁТЧИКА ==================== -->
+  <div class="counter-dock" aria-label="Счётчик рядов">
+    <div class="counter-dock-inner">
+      <div class="counter-modes">
+        <button type="button" class="mode-btn" data-mode="pattern">Узор 1–4</button>
+        <button type="button" class="mode-btn active" data-mode="sleeve">Рукав 1–128</button>
+        <button type="button" class="mode-btn" data-mode="body">Тело</button>
+      </div>
+      <div class="counter-main">
+        <button type="button" id="btn-counter-minus" class="counter-step-btn counter-minus" aria-label="Минус 1 ряд">−1</button>
+        <div class="counter-display">
+          <div id="counter-value" class="counter-number">1</div>
+          <div id="counter-hint" class="counter-hint">Ряд 3: 1-я убавка (89 п.)</div>
+        </div>
+        <button type="button" id="btn-counter-plus" class="counter-step-btn counter-plus" aria-label="Плюс 1 ряд">+1</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'olivka_mobile_v3';
+
+      // Ряды узора «Веточки» (отображение слева направо: петли 7 -> 1)
+      const PATTERN_ROWS = [
+        { row: 4, cells: ['|', '|', '|', '|', '|', '|', '|'], note: 'все лицевые (по кругу)' },
+        { row: 3, cells: ['○', '|', '|', '▼2', '↓', '○', '|'], note: 'ажурный ряд' },
+        { row: 2, cells: ['|', '|', '|', '|', '|', '|', '|'], note: 'все лицевые (по кругу)' },
+        { row: 1, cells: ['|', '○', '▼2', '↓', '|', '|', '○'], note: 'ажурный ряд' }
+      ];
+
+      // Сквозной таймлайн убавок на рукаве
+      const SLEEVE_STEPS = [
+        { row: 3,   text: '1-я убавка (89 п.)' },
+        { row: 14,  text: '2-я убавка (87 п.)' },
+        { row: 28,  text: '3-я убавка (85 п.)' },
+        { row: 46,  text: '4-я убавка (83 п.)' },
+        { row: 68,  text: '5-я убавка (81 п.)' },
+        { row: 92,  text: '6-я убавка (79 п.)' },
+        { row: 106, text: 'переход на лицевую гладь (без узора)' },
+        { row: 118, text: '7-я убавка (77 п.)' },
+        { row: 128, text: 'финальная убавка (76 п., кратно 4 → резинка 2×2)' }
+      ];
+
+      // 3 слота для своих фото
+      const PHOTO_SLOTS = [
+        { key: 'sprout', title: 'Фото 1: Схема ростка' },
+        { key: 'pattern', title: 'Фото 2: Схема узора' },
+        { key: 'dec', title: 'Фото 3: Схема убавок' }
+      ];
+
+      // Пошаговый чек-лист (10 этапов)
+      const STEPS_LIST = [
+        { id: 's1',  title: '1. Набор 131+1 п.', desc: 'Набрать 131 петлю + 1 для замыкания в круг.' },
+        { id: 's2',  title: '2. Распределение и маркеры', desc: 'Провязать установочные ряды и выделить 4 регланные линии маркерами.' },
+        { id: 's3',  title: '3. Росток', desc: 'Вывязать росток поворотными рядами (спинка 62 п., перед 63 п., рукава по 31 п.).' },
+        { id: 's4',  title: '4. Круговой реглан до 6 см', desc: 'Вязать по кругу с прибавками вдоль регланных линий в каждом 2-м ряду.' },
+        { id: 's5',  title: '5. Узор «Веточки» 10 см', desc: 'Выделить по переду 21 п. (3 раппорта) и по рукавам по 7 п. (1 раппорт).' },
+        { id: 's6',  title: '6. Отделение рукавов и подрезы', desc: 'Скинуть рукава на тросик (по 83 п.), набрать подрезы по 6 п. В теле 241 п.' },
+        { id: 's7',  title: '7. Тело до 57 см и убавки', desc: 'Убавить 5 п. равномерно (через каждые 46 п.) → 236 п.' },
+        { id: 's8',  title: '8. Резинка 2×2 и закрытие иглой', desc: 'Спицы 3,25 мм, резинка 2×2 (3 см), переход на 1×1 и закрытие иглой.' },
+        { id: 's9',  title: '9. Кетлёвка горловины «в карман»', desc: 'Набрать 131 п. на 2 пары спиц 3,5 мм, по 4 ряда, соединить в 5-м и закрыть в 6-м.' },
+        { id: 's10', title: '10. Рукава, ВТО', desc: '91 п. → убавки по таймлайну до 76 п., резинка 2×2, закрытие иглой. Стирка и сушка.' }
+      ];
+
+      const DEFAULT_STATE = {
+        activeTab: 'overview',
+        counterMode: 'sleeve',
+        counters: { pattern: 1, sleeve: 1, body: 1 },
+        chartView: 'interactive',
+        calc: {
+          gSts: 25,
+          gStsCm: 11,
+          gRows: 16,
+          gRowsCm: 5,
+          neckCm: 58,
+          raglanSts: 2,
+          underarmSts: 6
+        },
+        checkedSteps: {},
+        photos: {}
+      };
+
+      let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            state = Object.assign({}, DEFAULT_STATE, parsed);
+            state.counters = Object.assign({}, DEFAULT_STATE.counters, parsed.counters || {});
+            state.calc = Object.assign({}, DEFAULT_STATE.calc, parsed.calc || {});
+            state.checkedSteps = parsed.checkedSteps || {};
+            state.photos = parsed.photos || {};
+          }
+        } catch (err) {
+          console.warn('Не удалось загрузить сохранения:', err);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          showToast('Недостаточно места в памяти браузера для сохранения фото');
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.style.display = 'block';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2400);
+      }
+
+      /* ==================== ТАБЫ ==================== */
+      function setTab(tabName) {
+        state.activeTab = tabName;
+        saveState();
+        document.querySelectorAll('.tab-panel').forEach(p => {
+          p.classList.toggle('active', p.id === 'tab-' + tabName);
+        });
+        document.querySelectorAll('.nav-tab-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.tab === tabName);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => setTab(btn.dataset.tab));
+      });
+
+      /* ==================== НИЖНИЙ СЧЁТЧИК ==================== */
+      function renderCounter() {
+        const mode = state.counterMode;
+        const val = state.counters[mode] || 1;
+        document.getElementById('counter-value').textContent = val;
+
+        document.querySelectorAll('.mode-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.mode === mode);
+        });
+
+        const hintEl = document.getElementById('counter-hint');
+        hintEl.classList.remove('warn');
+
+        if (mode === 'pattern') {
+          const rowObj = PATTERN_ROWS.find(r => r.row === val);
+          hintEl.textContent = rowObj ? `Ряд ${rowObj.row}: ${rowObj.note}` : `Ряд узора ${val}`;
+        } else if (mode === 'sleeve') {
+          const exact = SLEEVE_STEPS.find(s => s.row === val);
+          const next = SLEEVE_STEPS.find(s => s.row > val);
+          if (exact) {
+            hintEl.textContent = `Ряд ${exact.row}: ${exact.text}`;
+            hintEl.classList.add('warn');
+          } else if (next) {
+            hintEl.textContent = `Далее — ряд ${next.row}: ${next.text}`;
+          } else {
+            hintEl.textContent = 'Все убавки выполнены (76 п.)';
+          }
+        } else {
+          hintEl.textContent = `Ряд тела: ${val}`;
+        }
+
+        renderPatternBoard();
+        renderSleeveTimeline();
+      }
+
+      function stepCounter(delta) {
+        const mode = state.counterMode;
+        let next = (state.counters[mode] || 1) + delta;
+        if (mode === 'pattern') {
+          if (next > 4) next = 1;
+          if (next < 1) next = 4;
+        } else if (mode === 'sleeve') {
+          if (next < 1) next = 1;
+          if (next > 128) next = 128;
+        } else {
+          if (next < 1) next = 1;
+        }
+        state.counters[mode] = next;
+        saveState();
+        renderCounter();
+      }
+
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.counterMode = btn.dataset.mode;
+          saveState();
+          renderCounter();
+        });
+      });
+
+      document.getElementById('btn-counter-minus').addEventListener('click', () => stepCounter(-1));
+      document.getElementById('btn-counter-plus').addEventListener('click', () => stepCounter(1));
+
+      /* ==================== КАЛЬКУЛЯТОР РЕГЛАНА ==================== */
+      function syncCalcInputs() {
+        const c = state.calc;
+        document.getElementById('inp-g-sts').value = c.gSts;
+        document.getElementById('inp-g-sts-cm').value = c.gStsCm;
+        document.getElementById('inp-g-rows').value = c.gRows;
+        document.getElementById('inp-g-rows-cm').value = c.gRowsCm;
+        document.getElementById('inp-neck').value = c.neckCm;
+        document.getElementById('inp-raglan').value = c.raglanSts;
+        document.getElementById('inp-underarm').value = c.underarmSts;
+      }
+
+      function updateCalc() {
+        const c = state.calc;
+        const stsPerCm = c.gSts / Math.max(0.1, c.gStsCm);
+        const rowsPerCm = c.gRows / Math.max(0.1, c.gRowsCm);
+        document.getElementById('out-sts-cm').textContent = `~${stsPerCm.toFixed(2)} п/см`;
+        document.getElementById('out-rows-cm').textContent = `${rowsPerCm.toFixed(2)} р/см`;
+
+        const isOlivePreset =
+          Math.abs(c.gSts - 25) < 0.01 &&
+          Math.abs(c.gStsCm - 11) < 0.01 &&
+          Math.abs(c.neckCm - 58) < 0.01 &&
+          c.raglanSts === 2 &&
+          c.underarmSts === 6;
+
+        let castOn, initBack, initFront, initSleeve, postBack, postFront, postSleeve, bodyTotal;
+        const ragTotal = c.raglanSts * 4;
+
+        if (isOlivePreset) {
+          castOn = 131;
+          initBack = 42;
+          initFront = 51;
+          initSleeve = 15;
+          postBack = 62;
+          postFront = 63;
+          postSleeve = 31;
+          bodyTotal = 241;
+        } else {
+          castOn = Math.max(40, Math.round(c.neckCm * stsPerCm));
+          const work = castOn - ragTotal;
+          initSleeve = Math.max(5, Math.round(work * 0.125));
+          if (initSleeve % 2 === 0) initSleeve += 1;
+          const bodyWork = work - initSleeve * 2;
+          initBack = Math.floor(bodyWork * 0.45);
+          if (initBack % 2 !== 0) initBack -= 1;
+          initFront = bodyWork - initBack;
+          if (initFront % 2 === 0) {
+            initFront += 1;
+            castOn += 1;
+          }
+          // Прирост за счёт ростка
+          postBack = initBack + 20;
+          postFront = initFront + 12;
+          postSleeve = initSleeve + 16;
+          // Примерная оценка тела при отделении рукавов с учётом подрезов
+          const estFrontSep = Math.round(postFront * 1.8);
+          const estBackSep = estFrontSep - 1;
+          bodyTotal = estFrontSep + estBackSep + Math.round(ragTotal / 2) + c.underarmSts * 2;
+        }
+
+        // Равномерные убавки перед резинкой 2x2 (кратно 4)
+        const rem = bodyTotal % 4;
+        const decCount = isOlivePreset ? 5 : (rem === 0 ? 0 : rem);
+        const ribSts = bodyTotal - decCount;
+        const decInterval = decCount > 0 ? Math.max(1, Math.floor((bodyTotal - decCount * 2) / decCount)) : 0;
+
+        document.getElementById('res-caston').textContent = `${castOn} + 1 п.`;
+        document.getElementById('res-raglan-sum').textContent = `${ragTotal} п.`;
+        document.getElementById('res-init-back').textContent = initBack;
+        document.getElementById('res-init-front').textContent = initFront;
+        document.getElementById('res-init-sleeve').textContent = initSleeve;
+        document.getElementById('res-post-back').textContent = postBack;
+        document.getElementById('res-post-front').textContent = postFront;
+        document.getElementById('res-post-sleeve').textContent = postSleeve;
+        document.getElementById('res-body-total').textContent = `${bodyTotal} п.`;
+
+        const ribBox = document.getElementById('res-rib-box');
+        if (decCount === 0) {
+          ribBox.innerHTML = `<strong>Резинка 2×2:</strong> ${bodyTotal} п. уже кратно 4 — убавки не требуются.`;
+        } else {
+          ribBox.innerHTML = `<strong>Резинка 2×2:</strong> убавить <strong>${decCount} п.</strong> (${bodyTotal} → ${ribSts} п., кратно 4) — провязывайте 2 п. вместе через каждые <strong>${isOlivePreset ? 46 : decInterval} п.</strong>`;
+        }
+
+        // Живое обновление SVG-схемы горловины и ростка
+        document.getElementById('svg-neck-caston').textContent = `${castOn} п.`;
+        document.getElementById('svg-neck-back').textContent = `${initBack}→${postBack} п.`;
+        document.getElementById('svg-neck-front').textContent = `${initFront}→${postFront} п.`;
+        document.getElementById('svg-neck-sl-l').textContent = `${initSleeve}→${postSleeve} п.`;
+        document.getElementById('svg-neck-sl-r').textContent = `${initSleeve}→${postSleeve} п.`;
+        ['svg-rag-tl', 'svg-rag-tr', 'svg-rag-bl', 'svg-rag-br'].forEach(id => {
+          document.getElementById(id).textContent = `${c.raglanSts} п.`;
+        });
+
+        // Живое обновление SVG-схемы убавок на теле
+        document.getElementById('svg-body-dec-title').textContent = `${bodyTotal} → ${ribSts} п.`;
+        document.getElementById('svg-body-dec-sub').textContent = decCount > 0
+          ? `через ${isOlivePreset ? 46 : decInterval} п.`
+          : 'без убавок';
+      }
+
+      const calcBindings = [
+        ['inp-g-sts', 'gSts', parseFloat],
+        ['inp-g-sts-cm', 'gStsCm', parseFloat],
+        ['inp-g-rows', 'gRows', parseFloat],
+        ['inp-g-rows-cm', 'gRowsCm', parseFloat],
+        ['inp-neck', 'neckCm', parseFloat],
+        ['inp-raglan', 'raglanSts', v => parseInt(v, 10)],
+        ['inp-underarm', 'underarmSts', v => parseInt(v, 10)]
+      ];
+      calcBindings.forEach(([id, key, fn]) => {
+        document.getElementById(id).addEventListener('input', e => {
+          const val = fn(e.target.value);
+          if (!isNaN(val) && val > 0) {
+            state.calc[key] = val;
+            saveState();
+            updateCalc();
+          }
+        });
+      });
+
+      document.getElementById('btn-reset-preset').addEventListener('click', () => {
+        state.calc = Object.assign({}, DEFAULT_STATE.calc);
+        saveState();
+        syncCalcInputs();
+        updateCalc();
+        showToast('Параметры сброшены к «Оливке»');
+      });
+
+      /* ==================== СХЕМЫ: ПЕРЕКЛЮЧАТЕЛЬ ==================== */
+      function setChartView(view) {
+        state.chartView = view;
+        saveState();
+        const isInt = view === 'interactive';
+        document.getElementById('charts-interactive').style.display = isInt ? 'block' : 'none';
+        document.getElementById('charts-photos').style.display = isInt ? 'none' : 'block';
+        document.getElementById('seg-interactive').classList.toggle('active', isInt);
+        document.getElementById('seg-photos').classList.toggle('active', !isInt);
+      }
+
+      document.getElementById('seg-interactive').addEventListener('click', () => setChartView('interactive'));
+      document.getElementById('seg-photos').addEventListener('click', () => setChartView('photos'));
+
+      /* ==================== СЕТКА УЗОРА «ВЕТОЧКИ» ==================== */
+      function renderPatternBoard() {
+        const board = document.getElementById('pattern-board');
+        const activeRow = state.counterMode === 'pattern' ? state.counters.pattern : 1;
+        board.innerHTML = PATTERN_ROWS.map(r => {
+          const isAct = r.row === activeRow;
+          return `
+            <div class="pattern-row ${isAct ? 'active-row' : ''}" data-prow="${r.row}">
+              <div class="pattern-row-num">Р${r.row}</div>
+              ${r.cells.map(sym => `<div class="pattern-cell">${sym}</div>`).join('')}
+            </div>
+          `;
+        }).join('');
+
+        board.querySelectorAll('.pattern-row').forEach(el => {
+          el.addEventListener('click', () => {
+            state.counterMode = 'pattern';
+            state.counters.pattern = parseInt(el.dataset.prow, 10);
+            saveState();
+            renderCounter();
+          });
+        });
+      }
+
+      /* ==================== ТАЙМЛАЙН РУКАВА ==================== */
+      function renderSleeveTimeline() {
+        const box = document.getElementById('sleeve-timeline');
+        const curSleeve = state.counters.sleeve || 1;
+        const isSleeveMode = state.counterMode === 'sleeve';
+
+        box.innerHTML = SLEEVE_STEPS.map(step => {
+          const isAct = isSleeveMode && curSleeve === step.row;
+          return `
+            <div class="timeline-item ${isAct ? 'active-step' : ''}" data-srow="${step.row}">
+              <div class="timeline-row-badge">Ряд ${step.row}</div>
+              <div class="timeline-text">${step.text}</div>
+            </div>
+          `;
+        }).join('');
+
+        box.querySelectorAll('.timeline-item').forEach(el => {
+          el.addEventListener('click', () => {
+            state.counterMode = 'sleeve';
+            state.counters.sleeve = parseInt(el.dataset.srow, 10);
+            saveState();
+            renderCounter();
+          });
+        });
+      }
+
+      /* ==================== СВОИ ФОТО ==================== */
+      function renderPhotoSlots() {
+        const wrap = document.getElementById('photo-slots');
+        wrap.innerHTML = PHOTO_SLOTS.map(slot => {
+          const dataUrl = state.photos[slot.key];
+          return `
+            <div class="photo-slot">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong>${slot.title}</strong>
+                ${dataUrl ? `<button type="button" class="btn btn-soft" style="min-height:40px; font-size:14px; padding:6px 12px;" data-del-photo="${slot.key}">Удалить</button>` : ''}
+              </div>
+              ${dataUrl
+                ? `<img src="${dataUrl}" alt="${slot.title}" class="photo-preview">`
+                : `<label class="btn btn-soft btn-block" style="cursor:pointer;">
+                     <span>+ Выбрать из галереи</span>
+                     <input type="file" accept="image/*" data-upload-photo="${slot.key}" style="display:none;">
+                   </label>`
+              }
+            </div>
+          `;
+        }).join('');
+
+        wrap.querySelectorAll('[data-upload-photo]').forEach(inp => {
+          inp.addEventListener('change', e => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const key = inp.dataset.uploadPhoto;
+            const reader = new FileReader();
+            reader.onload = ev => {
+              state.photos[key] = ev.target.result;
+              saveState();
+              renderPhotoSlots();
+            };
+            reader.readAsDataURL(file);
+          });
+        });
+
+        wrap.querySelectorAll('[data-del-photo]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            delete state.photos[btn.dataset.delPhoto];
+            saveState();
+            renderPhotoSlots();
+          });
+        });
+      }
+
+      /* ==================== ЧЕК-ЛИСТ ЭТАПОВ ==================== */
+      function renderChecklist() {
+        const container = document.getElementById('checklist-container');
+        let doneCount = 0;
+
+        container.innerHTML = STEPS_LIST.map(st => {
+          const done = !!state.checkedSteps[st.id];
+          if (done) doneCount += 1;
+          return `
+            <div class="check-item ${done ? 'done' : ''}" data-step-id="${st.id}">
+              <div class="check-box">${done ? '✓' : ''}</div>
+              <div>
+                <div class="check-title">${st.title}</div>
+                <div class="check-desc">${st.desc}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const pct = Math.round((doneCount / STEPS_LIST.length) * 100);
+        document.getElementById('progress-label').textContent = `${pct}% (${doneCount}/${STEPS_LIST.length})`;
+        document.getElementById('progress-fill').style.width = `${pct}%`;
+
+        container.querySelectorAll('.check-item').forEach(el => {
+          el.addEventListener('click', () => {
+            const id = el.dataset.stepId;
+            state.checkedSteps[id] = !state.checkedSteps[id];
+            saveState();
+            renderChecklist();
+          });
+        });
+      }
+
+      /* ==================== ИНИЦИАЛИЗАЦИЯ ==================== */
+      loadState();
+      syncCalcInputs();
+      updateCalc();
+      setChartView(state.chartView || 'interactive');
+      renderPhotoSlots();
+      renderChecklist();
+      renderCounter();
+      setTab(state.activeTab || 'overview');
+    })();
+  </script>
+</body>
+</html>
